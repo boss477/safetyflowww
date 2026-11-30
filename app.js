@@ -69,3 +69,11 @@ reviewSms.addEventListener('click', () => {
 document.querySelector('#all-transactions').addEventListener('click', () => {
   document.querySelector('#statement').scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
+
+document.querySelectorAll('[data-action]').forEach((button) => button.addEventListener('click', () => {
+  const feedback = document.querySelector('#action-feedback');
+  if (feedback) feedback.textContent = button.dataset.action;
+  if (button.textContent.toLowerCase().includes('scam safety')) {
+    document.querySelector('#messages').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}));

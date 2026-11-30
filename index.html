@@ -7,6 +7,7 @@
     <title>SafetyFlow — Your money, your call</title>
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="flow-theme.css" />
+    <link rel="stylesheet" href="dashboard.css" />
   </head>
   <body>
     <div class="app-shell">
@@ -15,11 +16,13 @@
         <div class="profile"><div class="profile-avatar">A</div><div><strong>Arun’s account</strong><small>Sample profile · Demo only</small></div><span class="chevron">⌄</span></div>
         <nav class="nav" aria-label="Main navigation">
           <span class="nav-heading">YOUR MONEY</span>
-          <a class="nav-item active" href="#overview"><span>▦</span> Overview</a>
-          <a class="nav-item" href="#statement"><span>↕</span> Transactions</a>
-          <a class="nav-item" href="#messages"><span>▤</span> Message check <i>1</i></a>
+          <a class="nav-item active" href="#overview"><span>▦</span> My accounts</a>
+          <a class="nav-item" href="#quick-actions"><span>↔</span> Pay &amp; transfer</a>
+          <a class="nav-item" href="#trusted-contact"><span>♧</span> Trusted contact</a>
+          <a class="nav-item" href="#messages"><span>▤</span> Scam safety <i>1</i></a>
           <span class="nav-heading tools-heading">TOOLS</span>
           <a class="nav-item" href="#safety"><span>♡</span> Safety guide</a>
+          <a class="nav-item" href="#settings"><span>⚙</span> Settings</a>
         </nav>
         <div class="sidebar-bottom"><div class="help-icon">?</div><div><strong>Need real help?</strong><small>Call your bank using its official number.</small></div></div>
         <div class="sidebar-foot">A fictional demo · No bank connection</div>
@@ -27,12 +30,22 @@
 
       <main class="main-content" id="overview">
         <header class="topbar"><div class="crumb">Personal banking <span>/</span> <b>Overview</b></div><div class="top-actions"><span class="secure-tag"><i></i> DEMO SPACE</span><button class="help-button" aria-label="Help">?</button></div></header>
-        <section class="welcome"><div><div class="date-label">MONDAY, 30 NOVEMBER</div><h1>Your money, your call<span>.</span></h1><p>Check a transaction or suspicious message before you act.</p></div><div class="voice-pill"><span class="sound-bars"><i></i><i></i><i></i><i></i></span><span><b>Talk it through</b><small>Use Wispr Flow to speak</small></span></div></section>
+        <section class="welcome"><div><div class="date-label">MONDAY, 30 NOVEMBER · DEMO ACCOUNT</div><h1>Hello, Arun<span>.</span></h1><p>Your money, your call. Check a transaction or suspicious message before you act.</p></div><div class="voice-pill"><span class="sound-bars"><i></i><i></i><i></i><i></i></span><span><b>Talk it through</b><small>Use Wispr Flow to speak</small></span></div></section>
 
         <section class="balance-grid" aria-label="Demo account summary">
           <article class="balance-card"><div class="card-top"><span>AVAILABLE BALANCE</span><span class="eye">◉</span></div><div class="balance">₹ 48,250<span>.00</span></div><div class="balance-foot"><span class="positive-dot"></span> Sample balance · Not a real account</div><div class="balance-decoration"></div></article>
           <article class="quick-card"><div class="quick-icon green">↙</div><div><span class="quick-label">THIS MONTH</span><strong>₹ 12,480</strong><small>Money out <span class="muted">· 18 transactions</span></small></div><div class="sparkline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
           <article class="quick-card"><div class="quick-icon lilac">⌁</div><div><span class="quick-label">SAFETY CHECKS</span><strong>1 message to review</strong><small>Nothing is blocked or changed</small></div></article>
+        </section>
+
+        <section class="dashboard-lower">
+          <article class="panel quick-actions-panel" id="quick-actions"><div class="panel-heading"><div><div class="section-kicker">DEMO SHORTCUTS</div><h2>Quick actions</h2></div></div><div class="action-grid"><button class="action-tile" data-action="UPI transfer is a demo only; no money can be moved."><span class="action-symbol blue">↔</span>UPI transfer</button><button class="action-tile" data-action="Bill payments are not connected in this fictional demo."><span class="action-symbol violet">▤</span>Pay bills</button><button class="action-tile" data-action="Mobile recharge is not connected in this fictional demo."><span class="action-symbol amber">⟳</span>Mobile recharge</button><button class="action-tile" data-action="UPI QR scanning is simulated and does not initiate a payment."><span class="action-symbol pink">▦</span>Scan UPI QR</button><button class="action-tile" data-action="Top-ups are not connected in this fictional demo."><span class="action-symbol mint">＋</span>Mobile top-up</button><button class="action-tile" data-action="Showing the fictional sample transactions above."><span class="action-symbol slate">▧</span>e-Statement</button><button class="action-tile" data-action="Fixed deposits are not connected in this fictional demo."><span class="action-symbol orange">▥</span>Fixed deposit</button><button class="action-tile" data-action="Opening the scam safety message review."><span class="action-symbol teal">♡</span>Scam safety</button></div><p class="action-feedback" id="action-feedback" aria-live="polite">Shortcuts are non-functional demo placeholders.</p></article>
+          <div class="lower-stack">
+            <article class="panel bank-card-panel"><div class="panel-heading"><div><div class="section-kicker">YOUR SAMPLE CARD</div><h2>Digital debit card</h2></div><span class="card-status">DEMO</span></div><div class="bank-card"><div class="card-brand">Nila Bank <span>FICTIONAL</span></div><div class="chip-mark">▦</div><div class="card-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 4821</div><div class="card-bottom"><span>ARUN KUMAR<small>CARD HOLDER</small></span><span>UPI · VISA<small>DEMO CARD</small></span></div></div><p class="card-disclaimer">This card is a visual sample. It cannot be used for payments.</p></article>
+            <article class="panel spending-panel"><div class="panel-heading"><div><div class="section-kicker">ACCOUNT SNAPSHOT</div><h2>Spending this month</h2></div><span class="month-tag">NOV</span></div><div class="spending-total"><strong>₹ 23,040</strong><small>Across 18 sample transactions</small></div><div class="spend-bar"><span></span><span></span><span></span><span></span></div><div class="spend-legend"><span><i class="legend-home"></i>Home &amp; bills <b>52%</b></span><span><i class="legend-daily"></i>Daily spend <b>31%</b></span><span><i class="legend-other"></i>Other <b>17%</b></span></div></article>
+            <article class="panel contact-panel" id="trusted-contact"><div class="section-kicker">EXTRA CHECK, YOUR CHOICE</div><h2>Trusted contact</h2><p>Ask someone you trust to review a concern with you. They never get access to your account.</p><button type="button" class="outline-action" data-action="Trusted-contact sharing is only a demo; no message is sent.">Review contact settings <span>→</span></button></article>
+            <article class="panel settings-panel" id="settings"><div class="section-kicker">YOUR PREFERENCES</div><h2>Privacy &amp; safety</h2><p><span class="setting-dot"></span> Sample data only <span class="setting-tag">ON</span></p><p><span class="setting-dot"></span> No real bank access <span class="setting-tag">ALWAYS</span></p></article>
+          </div>
         </section>
 
         <section class="content-grid">
