@@ -453,14 +453,46 @@
     transfer: {
       title: 'Pay someone',
       render(view) {
-        view.append(el('p', '', 'Demo actions only. Nothing here connects to a bank or moves money.'));
-        const cards = el('div', 'route-cards');
-        cards.append(
-          card('UPI transfer', 'Before paying someone new, check the UPI ID and name with them through a channel you already trust.', pageButton('Check a payee', () => feedback('Demo only: no payment is sent. Tip: a “KYC fee” or “refund” to a personal UPI ID is a common scam pattern.'))),
-          card('Pay a bill', 'Bill payments are not connected in this demo.', pageButton('View bills', () => feedback('Bill payments are not connected in this demo.'))),
-          card('Collect requests', 'Approving a UPI collect request sends money. You never need to enter your PIN to receive money.', pageButton('How collect requests work', () => feedback('Remember: entering your UPI PIN always sends money, never receives it.')))
-        );
-        view.append(cards);
+        view.append(el('p', 'route-lede', 'Review a transfer in a safe demo flow. No payment is sent and no real recipient is checked.'));
+        const layout = el('div', 'transfer-layout');
+        const form = el('form', 'transfer-form'); form.id = 'demo-transfer-form';
+        const head = el('div', 'transfer-form-head');
+        head.append(el('span', 'route-kicker', 'UPI TRANSFER · SIMULATION'), el('span', 'demo-chip', 'NO MONEY MOVES'));
+        form.append(head);
+        const addField = (labelText, id, placeholder, type = 'text') => {
+          const label = el('label', '', labelText); const input = el('input'); input.id = id; input.placeholder = placeholder; input.required = true;
+          if (type === 'number') { input.type = 'number'; input.min = '1'; input.max = '100000'; }
+          label.append(input); form.append(label);
+        };
+        const account = el('label', '', 'From account'); const select = el('select'); const option = el('option', '', `${state.statement.account.bank} · ${state.statement.account.product} · •• ${state.statement.account.cardLast4}`); select.append(option); account.append(select); form.append(account);
+        addField('Recipient name', 'recipient-name', 'e.g. Riya Sharma');
+        addField('UPI ID', 'recipient-upi', 'name@bank');
+        addField('Amount in rupees', 'transfer-amount', '0.00', 'number');
+        const purpose = el('label', '', 'What is this for?'); const reason = el('select');
+        ['Choose a reason', 'Paying someone I know', 'Shopping or services', 'Investment or returns', 'Someone told me to transfer'].forEach((text) => reason.append(el('option', '', text)));
+        purpose.append(reason); form.append(purpose);
+        const submit = el('button', 'primary-transfer', 'Review this transfer →'); submit.type = 'submit'; form.append(submit);
+        form.append(el('p', 'form-footnote', 'Demo only. Never enter a real PIN, password, or OTP.'));
+
+        const aside = el('aside', 'transfer-side');
+        aside.append(el('div', 'side-icon', '♡'), el('h2', '', 'Take a moment before you pay.'), el('p', '', 'Did someone contact you unexpectedly, promise guaranteed returns, ask for secrecy, or pressure you to act urgently?'));
+        aside.append(pageButton('Check a suspicious message →', () => navigate('scam')));
+        aside.append(el('div', 'side-safe', 'SafetyFlow cannot verify a recipient or stop a real payment.'));
+        layout.append(form, aside); view.append(layout);
+        const review = el('section', 'transfer-review'); review.id = 'transfer-review'; review.hidden = true; review.setAttribute('aria-live', 'polite'); view.append(review);
+        form.addEventListener('submit', (event) => {
+          event.preventDefault();
+          const recipient = $('#recipient-name').value.trim(); const upi = $('#recipient-upi').value.trim(); const amount = Number($('#transfer-amount').value);
+          if (!recipient || !upi || !Number.isFinite(amount) || amount <= 0) return;
+          review.replaceChildren();
+          const reviewHead = el('div', 'review-head'); reviewHead.append(el('span', 'route-kicker', 'TRANSFER REVIEW · SIMULATED'), el('span', 'demo-chip', 'NOT SENT'));
+          review.append(reviewHead, el('h2', '', 'Pause and check the details'));
+          const to = el('p'); to.append(el('b', '', 'To'), document.createTextNode(` ${recipient} (${upi})`));
+          const value = el('p'); value.append(el('b', '', 'Amount'), document.createTextNode(` ₹ ${amount.toLocaleString('en-IN')}`));
+          review.append(to, value, el('p', 'review-safety', 'Preview only. This UPI ID is not verified, and no transfer has been made. Verify the payee through a trusted channel before paying.'));
+          review.append(pageButton('Clear review', () => { review.hidden = true; form.reset(); }));
+          review.hidden = false; review.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
       }
     },
     trusted: {
