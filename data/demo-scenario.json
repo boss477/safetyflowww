@@ -1,0 +1,39 @@
+{
+  "_note": "SafetyFlow demo scenario. Everything here is fictional and simulated. The statement rows come unmodified from data/source/; this file only adds account details from the source PDF header, one simulated SMS, and one clearly labelled demo transaction.",
+  "today": "2026-03-31T09:15:00+05:30",
+  "account": {
+    "bank": "Meridian Urban Bank",
+    "holder": "Ananya Kapoor",
+    "firstName": "Ananya",
+    "product": "Salary Savings Account",
+    "accountNumber": "XXXXXX1067",
+    "cardLast4": "1067",
+    "branch": "Powai, Mumbai",
+    "ifsc": "MERI0002106",
+    "periodStart": "2026-02-01",
+    "periodEnd": "2026-03-31",
+    "openingBalance": 31842.10,
+    "closingBalanceSource": 105412.10
+  },
+  "statementSource": "data/source/meridian-salary-account-feb-2026.json",
+  "sms": {
+    "id": "sms-kyc",
+    "sender": "VM-MRDNBK",
+    "receivedAt": "2026-03-30T19:52:00+05:30",
+    "text": "Dear Customer, your Meridian Urban Bank a/c XX1067 will be BLOCKED today due to pending KYC. Update now: meridian-kyc-update.help Ignore = account freeze.",
+    "link": "meridian-kyc-update.help",
+    "topic": "kyc"
+  },
+  "addedTransactions": [
+    {
+      "id": "demo-kyc-debit",
+      "addedForDemo": true,
+      "date": "30-03-2026",
+      "time": "20:36",
+      "description": "UPI/DR/KYC UPDATE SERVICES VPA kycupdate.desk@ybl UTR 623012009800",
+      "deposit": "",
+      "withdrawal": "9800.00",
+      "balance": "95612.10"
+    }
+  ]
+}
