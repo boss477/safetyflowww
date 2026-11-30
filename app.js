@@ -3,6 +3,43 @@ const askForm = document.querySelector('#ask-form');
 const result = document.querySelector('#result');
 const reviewSms = document.querySelector('#review-sms');
 const chips = document.querySelectorAll('[data-prompt]');
+const routeView = document.querySelector('#route-view');
+const dashboardParts = [...document.querySelectorAll('.welcome,.balance-grid,.content-grid,.dashboard-lower,.voice-panel')];
+const routePages = {
+  transfer: ['Pay & transfer', '<p>Choose a demo action. Nothing here connects to a bank or moves money.</p><div class="route-cards"><article><b>UPI transfer</b><p>Simulate checking a recipient before a transfer.</p><button data-route-action="Transfer simulation opened. No payment will be sent.">Start a demo transfer →</button></article><article><b>Pay a bill</b><p>Bill payments are not connected in this demo.</p><button data-route-action="Bill payment is not connected.">View demo bills →</button></article><article><b>Mobile recharge</b><p>Recharge actions are placeholders only.</p><button data-route-action="Recharge is not connected.">Start recharge →</button></article></div>'],
+  trusted: ['Trusted contact', '<p>A trusted person can help you think through a suspicious message. This demo does not contact anyone or share account data.</p><article class="route-card"><b>Demo contact · Priya</b><p>Relationship: Family · Access: No account access</p><button data-route-action="No message was sent. Trusted-contact sharing is simulated.">Ask for a second opinion →</button></article>'],
+  scam: ['Scam safety', '<p>Review the sample KYC SMS and check it with a voice or typed question.</p><article class="route-card"><b>Sample alert: account-block threat + unfamiliar KYC link</b><p>Warning signs: urgency, a link outside a verified bank domain, and an unverified sender name.</p><button data-route="messages">Review sample SMS →</button></article><p>Never share your OTP, PIN, or password. Verify using your bank’s official app or the number printed on your card.</p>'],
+  guide: ['Safety guide', '<div class="route-cards"><article><b>Pause before tapping</b><p>Urgency and account-block threats are common pressure tactics.</p></article><article><b>Verify independently</b><p>Open your bank app yourself or use a number from your card or official website.</p></article><article><b>Protect your secrets</b><p>Never tell anyone your OTP, PIN, CVV, or banking password.</p></article><article><b>Report quickly</b><p>If you lost money to cyber fraud in India, call 1930 and contact your bank immediately.</p></article></div>'],
+  settings: ['Privacy & settings', '<article class="route-card"><b>Demo privacy controls</b><p>Sample data only · No bank connection · No SMS inbox access · Microphone starts only when you tap Speak.</p><label class="demo-setting"><input type="checkbox" checked disabled> Keep this session in demo mode</label></article><p>Do not enter real account details, passwords, PINs, or OTPs.</p>']
+};
+
+function navigate(page) {
+  const isDashboard = page === 'accounts' || !routePages[page];
+  dashboardParts.forEach((part) => { part.hidden = !isDashboard; });
+  routeView.hidden = isDashboard;
+  if (!isDashboard) {
+    const [title, body] = routePages[page];
+    routeView.innerHTML = `<div class="route-kicker">NILA BANK · FICTIONAL DEMO</div><h1>${title}</h1>${body}<div id="route-feedback" class="route-feedback" aria-live="polite"></div>`;
+  }
+  document.querySelectorAll('.nav-item[data-page]').forEach((item) => item.classList.toggle('active', item.dataset.page === page));
+  history.replaceState(null, '', `#${page}`);
+  document.querySelector('.main-content').scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.querySelectorAll('.nav-item').forEach((item) => {
+  const href = item.getAttribute('href') || '';
+  const page = href.includes('quick-actions') ? 'transfer' : href.includes('trusted-contact') ? 'trusted' : href.includes('messages') ? 'scam' : href.includes('safety') ? 'guide' : href.includes('settings') ? 'settings' : 'accounts';
+  item.dataset.page = page;
+  item.addEventListener('click', (event) => { event.preventDefault(); navigate(page); });
+});
+routeView.addEventListener('click', (event) => {
+  const target = event.target.closest('[data-route],[data-route-action]');
+  if (!target) return;
+  if (target.dataset.route) navigate(target.dataset.route === 'messages' ? 'scam' : target.dataset.route);
+  else document.querySelector('#route-feedback').textContent = target.dataset.routeAction;
+});
+const initialPage = location.hash.slice(1);
+if (routePages[initialPage]) navigate(initialPage);
 const voiceButton = document.querySelector('#voice-input');
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 let recognizer;
