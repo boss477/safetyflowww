@@ -3,85 +3,113 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f4f5ef" />
-    <title>SafetyFlow — Your money, your call</title>
-    <link rel="stylesheet" href="styles.css" />
-    <link rel="stylesheet" href="flow-theme.css" />
-    <link rel="stylesheet" href="dashboard.css" />
-    <link rel="stylesheet" href="voice-input.css" />
-    <link rel="stylesheet" href="routes.css" />
+    <meta name="theme-color" content="#EEF2F6" />
+    <title>SafetyFlow: check before you act</title>
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="ui.css" />
   </head>
   <body>
-    <div class="app-shell">
-      <aside class="sidebar">
-        <a class="brand" href="#" aria-label="SafetyFlow home"><span class="brand-icon">s</span><span>safe<span class="brand-light">flow</span></span></a>
-        <div class="profile"><div class="profile-avatar">A</div><div><strong>Arun’s account</strong><small>Sample profile · Demo only</small></div><span class="chevron">⌄</span></div>
+    <div class="shell">
+      <aside class="rail">
+        <a class="wordmark" href="#accounts" data-page="accounts" aria-label="SafetyFlow home">
+          <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="5" fill="#16233F"/><path d="M7 15.5c1.6 2 3.6 3 6 3 2.9 0 4.6-1.4 4.6-3.4 0-4.4-10.2-2.3-10.2-7 0-1.8 1.7-3.3 4.4-3.3 1.9 0 3.5.7 4.7 2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+          SafetyFlow
+        </a>
+        <div class="account"><strong data-bind="holder">Sample account</strong><span data-bind="accountLine">Loading…</span></div>
         <nav class="nav" aria-label="Main navigation">
-          <span class="nav-heading">YOUR MONEY</span>
-          <a class="nav-item active" href="#overview"><span>▦</span> My accounts</a>
-          <a class="nav-item" href="#quick-actions"><span>↔</span> Pay &amp; transfer</a>
-          <a class="nav-item" href="#trusted-contact"><span>♧</span> Trusted contact</a>
-          <a class="nav-item" href="#messages"><span>▤</span> Scam safety <i>1</i></a>
-          <span class="nav-heading tools-heading">TOOLS</span>
-          <a class="nav-item" href="#safety"><span>♡</span> Safety guide</a>
-          <a class="nav-item" href="#settings"><span>⚙</span> Settings</a>
+          <a class="active" href="#accounts" data-page="accounts">Overview</a>
+          <a href="#statement" data-page="statement">Statement</a>
+          <a href="#scam" data-page="scam">Scam check <span class="count" aria-label="2 items to review">2</span></a>
+          <a href="#transfer" data-page="transfer">Pay someone</a>
+          <a href="#trusted" data-page="trusted">Trusted contact</a>
+          <span class="nav-gap" aria-hidden="true"></span>
+          <a href="#guide" data-page="guide">Safety guide</a>
+          <a href="#settings" data-page="settings">Privacy</a>
         </nav>
-        <div class="sidebar-bottom"><div class="help-icon">?</div><div><strong>Need real help?</strong><small>Call your bank using its official number.</small></div></div>
-        <div class="sidebar-foot">A fictional demo · No bank connection</div>
+        <p class="rail-foot"><strong>Need real help?</strong>Call your bank on the number printed on your card. This is a fictional demo with no bank connection.</p>
       </aside>
 
-      <main class="main-content" id="overview">
-        <header class="topbar"><div class="crumb">Personal banking <span>/</span> <b>Overview</b></div><div class="top-actions"><span class="secure-tag"><i></i> DEMO SPACE</span><button class="help-button" aria-label="Help">?</button></div></header>
-        <section class="welcome"><div><div class="date-label">MONDAY, 30 NOVEMBER · DEMO ACCOUNT</div><h1>Hello, Arun<span>.</span></h1><p>Your money, your call. Check a transaction or suspicious message before you act.</p></div><div class="voice-pill"><span class="sound-bars"><i></i><i></i><i></i><i></i></span><span><b>Talk it through</b><small>Use Wispr Flow to speak</small></span></div></section>
+      <main class="main" id="overview">
+        <header class="top">
+          <div class="crumb">SafetyFlow / <b id="crumb-page">Overview</b></div>
+          <div class="top-actions"><span class="demo-tag">Demo with fictional data</span><button class="link-button" type="button" data-page="guide">Safety guide</button></div>
+        </header>
 
-        <section class="balance-grid" aria-label="Demo account summary">
-          <article class="balance-card"><div class="card-top"><span>AVAILABLE BALANCE</span><span class="eye">◉</span></div><div class="balance">₹ 48,250<span>.00</span></div><div class="balance-foot"><span class="positive-dot"></span> Sample balance · Not a real account</div><div class="balance-decoration"></div></article>
-          <article class="quick-card"><div class="quick-icon green">↙</div><div><span class="quick-label">THIS MONTH</span><strong>₹ 12,480</strong><small>Money out <span class="muted">· 18 transactions</span></small></div><div class="sparkline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
-          <article class="quick-card"><div class="quick-icon lilac">⌁</div><div><span class="quick-label">SAFETY CHECKS</span><strong>1 message to review</strong><small>Nothing is blocked or changed</small></div></article>
+        <div id="load-error" class="load-error" hidden role="alert"></div>
+
+        <section class="greeting">
+          <h1>Hello <span data-bind="firstName">there</span>.</h1>
+          <p class="lede">You have <strong data-bind="closing">…</strong> in <span data-bind="accountShort">your account</span>. If a message or payment looks wrong, pick it below and ask about it before you do anything.</p>
         </section>
 
-        <section class="dashboard-lower">
-          <article class="panel quick-actions-panel" id="quick-actions"><div class="panel-heading"><div><div class="section-kicker">DEMO SHORTCUTS</div><h2>Quick actions</h2></div></div><div class="action-grid"><button class="action-tile" data-action="UPI transfer is a demo only; no money can be moved."><span class="action-symbol blue">↔</span>UPI transfer</button><button class="action-tile" data-action="Bill payments are not connected in this fictional demo."><span class="action-symbol violet">▤</span>Pay bills</button><button class="action-tile" data-action="Mobile recharge is not connected in this fictional demo."><span class="action-symbol amber">⟳</span>Mobile recharge</button><button class="action-tile" data-action="UPI QR scanning is simulated and does not initiate a payment."><span class="action-symbol pink">▦</span>Scan UPI QR</button><button class="action-tile" data-action="Top-ups are not connected in this fictional demo."><span class="action-symbol mint">＋</span>Mobile top-up</button><button class="action-tile" data-action="Showing the fictional sample transactions above."><span class="action-symbol slate">▧</span>e-Statement</button><button class="action-tile" data-action="Fixed deposits are not connected in this fictional demo."><span class="action-symbol orange">▥</span>Fixed deposit</button><button class="action-tile" data-action="Opening the scam safety message review."><span class="action-symbol teal">♡</span>Scam safety</button></div><p class="action-feedback" id="action-feedback" aria-live="polite">Shortcuts are non-functional demo placeholders.</p></article>
-          <div class="lower-stack">
-            <article class="panel bank-card-panel"><div class="panel-heading"><div><div class="section-kicker">YOUR SAMPLE CARD</div><h2>Digital debit card</h2></div><span class="card-status">DEMO</span></div><div class="bank-card"><div class="card-brand">Nila Bank <span>FICTIONAL</span></div><div class="chip-mark">▦</div><div class="card-number">•••• &nbsp; •••• &nbsp; •••• &nbsp; 4821</div><div class="card-bottom"><span>ARUN KUMAR<small>CARD HOLDER</small></span><span>UPI · VISA<small>DEMO CARD</small></span></div></div><p class="card-disclaimer">This card is a visual sample. It cannot be used for payments.</p></article>
-            <article class="panel spending-panel"><div class="panel-heading"><div><div class="section-kicker">ACCOUNT SNAPSHOT</div><h2>Spending this month</h2></div><span class="month-tag">NOV</span></div><div class="spending-total"><strong>₹ 23,040</strong><small>Across 18 sample transactions</small></div><div class="spend-bar"><span></span><span></span><span></span><span></span></div><div class="spend-legend"><span><i class="legend-home"></i>Home &amp; bills <b>52%</b></span><span><i class="legend-daily"></i>Daily spend <b>31%</b></span><span><i class="legend-other"></i>Other <b>17%</b></span></div></article>
-            <article class="panel contact-panel" id="trusted-contact"><div class="section-kicker">EXTRA CHECK, YOUR CHOICE</div><h2>Trusted contact</h2><p>Ask someone you trust to review a concern with you. They never get access to your account.</p><button type="button" class="outline-action" data-action="Trusted-contact sharing is only a demo; no message is sent.">Review contact settings <span>→</span></button></article>
-            <article class="panel settings-panel" id="settings"><div class="section-kicker">YOUR PREFERENCES</div><h2>Privacy &amp; safety</h2><p><span class="setting-dot"></span> Sample data only <span class="setting-tag">ON</span></p><p><span class="setting-dot"></span> No real bank access <span class="setting-tag">ALWAYS</span></p></article>
-          </div>
-        </section>
-
-        <section class="content-grid">
-          <article class="panel statement-panel" id="statement">
-            <div class="panel-heading"><div><div class="section-kicker">YOUR SAMPLE DATA</div><h2>Recent transactions</h2></div><button class="text-button" type="button" id="all-transactions">View statement <span>↗</span></button></div>
-            <div class="transaction-list" id="transaction-list">
-              <div class="transaction"><div class="merchant-avatar grocery">g</div><div class="transaction-details"><strong>Green Basket Market</strong><small>UPI · Today, 10:42 AM</small></div><span class="amount debit">− ₹ 1,240</span></div>
-              <div class="transaction"><div class="merchant-avatar transfer">↗</div><div class="transaction-details"><strong>Rent · Priya N</strong><small>UPI · Today, 9:18 AM</small></div><span class="amount debit">− ₹ 12,000</span></div>
-              <div class="transaction flagged"><div class="merchant-avatar unknown">?</div><div class="transaction-details"><strong>VPA · rk-payments@upi</strong><small>UPI · Yesterday, 8:36 PM <span class="review-tag">CHECK THIS</span></small></div><span class="amount debit">− ₹ 9,800</span></div>
-              <div class="transaction"><div class="merchant-avatar salary">in</div><div class="transaction-details"><strong>Salary · Northstar Labs</strong><small>NEFT · 28 Nov, 9:02 AM</small></div><span class="amount credit">+ ₹ 52,000</span></div>
+        <section class="board" id="board" aria-label="Your statement and messages">
+          <div class="ledger">
+            <div class="panel-head"><h2>Your statement</h2><button class="link-button" type="button" data-page="statement">Open full statement</button></div>
+            <div class="ledger-sheet">
+              <div class="ledger-cols" aria-hidden="true"><span>Date</span><span>Paid to or received from</span><span>Amount</span></div>
+              <div class="transaction-list" id="transaction-list" role="list" aria-label="Transactions, newest first"></div>
+              <div class="ledger-foot"><span data-bind="dataNote">Loading statement…</span><span class="ok" data-bind="chainNote"></span></div>
             </div>
-            <div class="data-note"><span>i</span> Fictional INR transactions for the demo. SafetyFlow cannot see your real bank account.</div>
-          </article>
+          </div>
 
-          <article class="panel sms-panel" id="messages">
-            <div class="panel-heading"><div><div class="section-kicker">MESSAGE CHECK</div><h2>Something feel off?</h2></div><span class="sms-count">01</span></div>
-            <div class="sms-card"><div class="sms-head"><span class="sender-icon">N</span><div><strong>IND-BANK</strong><small>SMS · Today, 11:07 AM</small></div><span class="sms-dots">•••</span></div><p>Your account will be blocked today. Complete KYC now: <u>indbank-kyc.help</u>. Do not ignore.</p><div class="sms-label"><span></span> SAMPLE SUSPICIOUS MESSAGE</div></div>
-            <button class="review-button" id="review-sms" type="button"><span>Review this message</span><span>↗</span></button>
-            <div class="tiny-hint">No SMS is sent or received. This is a simulation.</div>
-          </article>
+          <div class="messages">
+            <div class="panel-head"><h2>Your messages</h2><p>1 new</p></div>
+          <div class="phone" id="messages">
+            <div class="phone-bar"><span class="sender-mark" aria-hidden="true">M</span><div><strong data-bind="smsSender">Sender</strong><small>Text message</small></div></div>
+            <p class="sms-card" id="sample-sms" data-bind-sms>…</p>
+            <p class="sms-meta"><span data-bind="smsTime"></span>. Simulated message; the link can’t be opened.</p>
+            <button class="primary" id="review-sms" type="button">Ask about this message</button>
+          </div>
+          </div>
+
+          <svg class="thread" id="thread" aria-hidden="true"></svg>
         </section>
 
-        <section class="voice-panel" id="safety">
-          <div class="voice-mark"><span class="sound-bars"><i></i><i></i><i></i><i></i></span></div>
-          <div class="voice-copy"><span class="section-kicker">SAY IT YOUR WAY</span><h2>Ask about a message or transaction.</h2><p>Click the field, then dictate with Wispr Flow. Review the words before sending.</p></div>
-          <div class="prompt-chips"><button type="button" class="chip" data-prompt="This SMS says my account will be blocked unless I update KYC. Is it safe?">“Is this SMS safe?”</button><button type="button" class="chip" data-prompt="I do not recognize the 9800 rupee UPI payment. What should I do?">“I don’t recognize this payment.”</button></div>
-          <form class="ask-form" id="ask-form"><label class="sr-only" for="question">Ask SafetyFlow</label><span class="input-icon">↗</span><input id="question" autocomplete="off" placeholder="Type a question or dictate with Wispr Flow…" /><button id="voice-input" class="voice-input" type="button" aria-label="Speak your question" title="Speak your question"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"></path></svg></button><button type="submit">Ask SafetyFlow <span>→</span></button></form>
+        <section class="ask" id="safety" aria-labelledby="ask-title">
+          <h2 id="ask-title">Ask in your own words</h2>
+          <p class="ask-intro">Click the box and speak with Wispr Flow, or press the microphone. Check the words, then ask.</p>
+          <div class="selection" id="selection" aria-live="polite"></div>
+          <form class="ask-form" id="ask-form">
+            <button id="voice-input" class="voice-input" type="button" aria-label="Speak your question" title="Speak your question"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"></path></svg></button>
+            <label class="sr-only" for="question">Your question</label>
+            <input id="question" autocomplete="off" placeholder="For example: is this message real?" />
+            <button class="primary" type="submit">Ask SafetyFlow</button>
+          </form>
+          <p class="voice-status" id="voice-status" aria-live="polite"></p>
+          <div class="suggestions"><span>Or try:</span>
+            <button type="button" data-prompt="Is this message real? I don’t recognize this transaction.">Is this message real?</button>
+            <button type="button" data-prompt="I don’t recognize the 9800 rupee UPI payment. What should I do?">I don’t recognise ₹9,800</button>
+            <button type="button" data-prompt="Is the 28500 rent payment normal?">Is my rent payment normal?</button>
+            <button type="button" data-prompt="I clicked the KYC link and entered my OTP. What do I do now?">I already clicked the link</button>
+          </div>
           <div id="result" class="result" hidden aria-live="polite"></div>
         </section>
 
+        <section class="extras" aria-label="More">
+          <div>
+            <h2>Where money went in <span data-bind="monthName">the month</span></h2>
+            <p class="sub" data-bind="monthSub"></p>
+            <ul class="meters" id="meters"></ul>
+          </div>
+          <div>
+            <h2>Other things here</h2>
+            <p class="sub">Demo pages. Nothing connects to a bank.</p>
+            <ul class="shortcut-list">
+              <li><button type="button" data-page="transfer">Pay someone <span>Check a payee first</span></button></li>
+              <li><button type="button" data-action="Bill payments aren’t connected in this demo.">Pay a bill <span>Not connected</span></button></li>
+              <li><button type="button" data-page="trusted">Trusted contact <span>Ask for a second opinion</span></button></li>
+              <li><button type="button" data-page="statement">Full statement <span>All 21 entries and the source</span></button></li>
+              <li><button type="button" data-page="guide">Where to report <span>1930, cybercrime.gov.in</span></button></li>
+            </ul>
+            <p class="action-feedback" id="action-feedback" aria-live="polite"></p>
+          </div>
+        </section>
+
         <section id="route-view" class="route-view" hidden aria-live="polite"></section>
-        <footer class="footer"><span>SAFETYFLOW <b>·</b> FICTIONAL DEMO</span><span>We never ask for your PIN, password, or OTP.</span></footer>
+        <footer class="footer"><span>SafetyFlow is a fictional demo. It never asks for your PIN, password or OTP.</span><span>Statement data: public synthetic sample (MIT)</span></footer>
       </main>
     </div>
+    <script src="safety-check.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
