@@ -1,0 +1,21 @@
+/* SafetyFlow's own interface, informed by Wispr Flow's warm cream, deep teal and lilac palette. */
+:root{--paper:#ffffeb;--teal:#034f46;--lilac:#f0d7ff;--ink:#25241f;--muted:#77766d;--line:#e8e5d9;color:var(--ink);background:var(--paper)}
+body,.app-shell,.main-content{background:var(--paper)}
+.sidebar{background:#fffdf4;border-color:var(--line)}
+.brand{color:var(--ink);font-size:20px}.brand-icon{background:var(--lilac);color:#322348;border-radius:50%}
+.brand-light{color:#716e65}.profile{border-color:var(--line);background:#fffef8}.profile-avatar{background:#eee9dc}
+.nav-item.active{background:var(--lilac);color:#33244a}.nav-item.active>span{color:#33244a}
+.balance-card,.review-button,.ask-form button{background:var(--teal);border-color:var(--teal)}
+.balance-decoration{border-color:#ffffff25}
+.quick-card,.panel,.voice-pill{background:#fffef8;border-color:var(--line)}
+.voice-panel{background:#f8f4e9;border-color:#e9e3d4}
+.quick-icon.lilac{background:var(--lilac);color:#55416d}
+.welcome h1{font-family:Georgia,'Times New Roman',serif;font-weight:500;letter-spacing:-1px;color:#292820}
+.welcome h1 span{color:var(--teal)}
+.section-kicker,.date-label{color:#77766d}
+.review-button:hover,.ask-form button:hover{background:#023f38}
+.sms-label{color:#985b3a}.sms-card>p{color:#46463f}
+.chip:hover{border-color:#b9a3ca;color:#48325e}
+.data-note{background:#f7f5ec;color:#77766d}
+.footer{color:#89877c}
+@media(max-width:760px){.sidebar{display:none}}
