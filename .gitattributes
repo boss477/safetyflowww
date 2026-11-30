@@ -1,0 +1,2 @@
+# Keep the verified source statement byte-for-byte identical (checksums in SOURCE.md).
+data/source/** -text
