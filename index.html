@@ -8,6 +8,7 @@
     <link rel="stylesheet" href="styles.css" />
     <link rel="stylesheet" href="flow-theme.css" />
     <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="voice-input.css" />
   </head>
   <body>
     <div class="app-shell">
@@ -72,7 +73,7 @@
           <div class="voice-mark"><span class="sound-bars"><i></i><i></i><i></i><i></i></span></div>
           <div class="voice-copy"><span class="section-kicker">SAY IT YOUR WAY</span><h2>Ask about a message or transaction.</h2><p>Click the field, then dictate with Wispr Flow. Review the words before sending.</p></div>
           <div class="prompt-chips"><button type="button" class="chip" data-prompt="This SMS says my account will be blocked unless I update KYC. Is it safe?">“Is this SMS safe?”</button><button type="button" class="chip" data-prompt="I do not recognize the 9800 rupee UPI payment. What should I do?">“I don’t recognize this payment.”</button></div>
-          <form class="ask-form" id="ask-form"><label class="sr-only" for="question">Ask SafetyFlow</label><span class="input-icon">↗</span><input id="question" autocomplete="off" placeholder="Type a question or dictate with Wispr Flow…" /><button type="submit">Ask SafetyFlow <span>→</span></button></form>
+          <form class="ask-form" id="ask-form"><label class="sr-only" for="question">Ask SafetyFlow</label><span class="input-icon">↗</span><input id="question" autocomplete="off" placeholder="Type a question or dictate with Wispr Flow…" /><button id="voice-input" class="voice-input" type="button" aria-label="Speak your question" title="Speak your question"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"></path></svg></button><button type="submit">Ask SafetyFlow <span>→</span></button></form>
           <div id="result" class="result" hidden aria-live="polite"></div>
         </section>
 

@@ -3,6 +3,50 @@ const askForm = document.querySelector('#ask-form');
 const result = document.querySelector('#result');
 const reviewSms = document.querySelector('#review-sms');
 const chips = document.querySelectorAll('[data-prompt]');
+const voiceButton = document.querySelector('#voice-input');
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+let recognizer;
+let listening = false;
+
+if (SpeechRecognition) {
+  recognizer = new SpeechRecognition();
+  recognizer.lang = 'en-IN';
+  recognizer.interimResults = true;
+  recognizer.continuous = false;
+  recognizer.onstart = () => {
+    listening = true;
+    voiceButton.classList.add('listening');
+    voiceButton.setAttribute('aria-label', 'Stop speaking');
+    questionInput.placeholder = 'Listening…';
+  };
+  recognizer.onresult = (event) => {
+    questionInput.value = Array.from(event.results).map((entry) => entry[0].transcript).join('');
+  };
+  recognizer.onerror = (event) => {
+    document.querySelector('#action-feedback').textContent = event.error === 'not-allowed'
+      ? 'Microphone permission was blocked. Allow it in browser settings or dictate with Wispr Flow.'
+      : 'Voice input did not finish. Try again or use Wispr Flow in the question box.';
+  };
+  recognizer.onend = () => {
+    listening = false;
+    voiceButton.classList.remove('listening');
+    voiceButton.setAttribute('aria-label', 'Speak your question');
+    questionInput.placeholder = 'Type a question or dictate with Wispr Flow…';
+  };
+}
+
+voiceButton.addEventListener('click', () => {
+  if (!recognizer) {
+    document.querySelector('#action-feedback').textContent = 'Browser voice input is unavailable. Use Wispr Flow to dictate into this field.';
+    questionInput.focus();
+    return;
+  }
+  if (listening) recognizer.stop();
+  else {
+    try { recognizer.start(); }
+    catch { document.querySelector('#action-feedback').textContent = 'Voice input is starting. Wait a moment, then try again.'; }
+  }
+});
 
 function showCheck(question) {
   const text = question.toLowerCase();
