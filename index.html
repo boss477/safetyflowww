@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f5ef" />
+    <title>SafetyFlow — Your money, your call</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="SafetyFlow home"><span class="brand-icon">s</span><span>safe<span class="brand-light">flow</span></span></a>
+        <div class="profile"><div class="profile-avatar">A</div><div><strong>Arun’s account</strong><small>Sample profile · Demo only</small></div><span class="chevron">⌄</span></div>
+        <nav class="nav" aria-label="Main navigation">
+          <span class="nav-heading">YOUR MONEY</span>
+          <a class="nav-item active" href="#overview"><span>▦</span> Overview</a>
+          <a class="nav-item" href="#statement"><span>↕</span> Transactions</a>
+          <a class="nav-item" href="#messages"><span>▤</span> Message check <i>1</i></a>
+          <span class="nav-heading tools-heading">TOOLS</span>
+          <a class="nav-item" href="#safety"><span>♡</span> Safety guide</a>
+        </nav>
+        <div class="sidebar-bottom"><div class="help-icon">?</div><div><strong>Need real help?</strong><small>Call your bank using its official number.</small></div></div>
+        <div class="sidebar-foot">A fictional demo · No bank connection</div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar"><div class="crumb">Personal banking <span>/</span> <b>Overview</b></div><div class="top-actions"><span class="secure-tag"><i></i> DEMO SPACE</span><button class="help-button" aria-label="Help">?</button></div></header>
+        <section class="welcome"><div><div class="date-label">MONDAY, 30 NOVEMBER</div><h1>Your money, your call<span>.</span></h1><p>Check a transaction or suspicious message before you act.</p></div><div class="voice-pill"><span class="sound-bars"><i></i><i></i><i></i><i></i></span><span><b>Talk it through</b><small>Use Wispr Flow to speak</small></span></div></section>
+
+        <section class="balance-grid" aria-label="Demo account summary">
+          <article class="balance-card"><div class="card-top"><span>AVAILABLE BALANCE</span><span class="eye">◉</span></div><div class="balance">₹ 48,250<span>.00</span></div><div class="balance-foot"><span class="positive-dot"></span> Sample balance · Not a real account</div><div class="balance-decoration"></div></article>
+          <article class="quick-card"><div class="quick-icon green">↙</div><div><span class="quick-label">THIS MONTH</span><strong>₹ 12,480</strong><small>Money out <span class="muted">· 18 transactions</span></small></div><div class="sparkline"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="quick-card"><div class="quick-icon lilac">⌁</div><div><span class="quick-label">SAFETY CHECKS</span><strong>1 message to review</strong><small>Nothing is blocked or changed</small></div></article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel statement-panel" id="statement">
+            <div class="panel-heading"><div><div class="section-kicker">YOUR SAMPLE DATA</div><h2>Recent transactions</h2></div><button class="text-button" type="button" id="all-transactions">View statement <span>↗</span></button></div>
+            <div class="transaction-list" id="transaction-list">
+              <div class="transaction"><div class="merchant-avatar grocery">g</div><div class="transaction-details"><strong>Green Basket Market</strong><small>UPI · Today, 10:42 AM</small></div><span class="amount debit">− ₹ 1,240</span></div>
+              <div class="transaction"><div class="merchant-avatar transfer">↗</div><div class="transaction-details"><strong>Rent · Priya N</strong><small>UPI · Today, 9:18 AM</small></div><span class="amount debit">− ₹ 12,000</span></div>
+              <div class="transaction flagged"><div class="merchant-avatar unknown">?</div><div class="transaction-details"><strong>VPA · rk-payments@upi</strong><small>UPI · Yesterday, 8:36 PM <span class="review-tag">CHECK THIS</span></small></div><span class="amount debit">− ₹ 9,800</span></div>
+              <div class="transaction"><div class="merchant-avatar salary">in</div><div class="transaction-details"><strong>Salary · Northstar Labs</strong><small>NEFT · 28 Nov, 9:02 AM</small></div><span class="amount credit">+ ₹ 52,000</span></div>
+            </div>
+            <div class="data-note"><span>i</span> Fictional INR transactions for the demo. SafetyFlow cannot see your real bank account.</div>
+          </article>
+
+          <article class="panel sms-panel" id="messages">
+            <div class="panel-heading"><div><div class="section-kicker">MESSAGE CHECK</div><h2>Something feel off?</h2></div><span class="sms-count">01</span></div>
+            <div class="sms-card"><div class="sms-head"><span class="sender-icon">N</span><div><strong>IND-BANK</strong><small>SMS · Today, 11:07 AM</small></div><span class="sms-dots">•••</span></div><p>Your account will be blocked today. Complete KYC now: <u>indbank-kyc.help</u>. Do not ignore.</p><div class="sms-label"><span></span> SAMPLE SUSPICIOUS MESSAGE</div></div>
+            <button class="review-button" id="review-sms" type="button"><span>Review this message</span><span>↗</span></button>
+            <div class="tiny-hint">No SMS is sent or received. This is a simulation.</div>
+          </article>
+        </section>
+
+        <section class="voice-panel" id="safety">
+          <div class="voice-mark"><span class="sound-bars"><i></i><i></i><i></i><i></i></span></div>
+          <div class="voice-copy"><span class="section-kicker">SAY IT YOUR WAY</span><h2>Ask about a message or transaction.</h2><p>Click the field, then dictate with Wispr Flow. Review the words before sending.</p></div>
+          <div class="prompt-chips"><button type="button" class="chip" data-prompt="This SMS says my account will be blocked unless I update KYC. Is it safe?">“Is this SMS safe?”</button><button type="button" class="chip" data-prompt="I do not recognize the 9800 rupee UPI payment. What should I do?">“I don’t recognize this payment.”</button></div>
+          <form class="ask-form" id="ask-form"><label class="sr-only" for="question">Ask SafetyFlow</label><span class="input-icon">↗</span><input id="question" autocomplete="off" placeholder="Type a question or dictate with Wispr Flow…" /><button type="submit">Ask SafetyFlow <span>→</span></button></form>
+          <div id="result" class="result" hidden aria-live="polite"></div>
+        </section>
+
+        <footer class="footer"><span>SAFETYFLOW <b>·</b> FICTIONAL DEMO</span><span>We never ask for your PIN, password, or OTP.</span></footer>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
