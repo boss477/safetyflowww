@@ -1,0 +1,58 @@
+:root {
+  color-scheme: light;
+
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px;
+  --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px;
+  --space-3xl: 96px; --space-4xl: 128px;
+
+  --text-xs: 0.8125rem; --text-sm: 0.9375rem; --text-md: 1.0625rem;
+  --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 2rem; --text-3xl: 2.5rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem);
+  --text-display: clamp(2.65rem, 5vw + 0.75rem, 4.9rem);
+  --text-section: clamp(2rem, 2.8vw + 0.75rem, 3.25rem);
+  --text-title: 1.25rem; --text-lead: clamp(1.125rem, 0.4vw + 1rem, 1.3125rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+
+  --color-error: oklch(52% 0.19 27); --color-success: oklch(48% 0.11 175);
+  --container: 1200px; --gutter: 40px; --gap-columns: 24px;
+  --section-gap-s: 80px; --section-gap: 112px; --section-gap-l: 136px;
+
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200;
+  --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  --color-paper: oklch(94.5% 0.018 175);
+  --color-paper-2: oklch(91% 0.022 175);
+  --color-paper-3: oklch(87% 0.026 175);
+  --color-ink: oklch(25% 0.055 190);
+  --color-ink-2: oklch(35% 0.045 190);
+  --color-muted: oklch(49% 0.035 190);
+  --color-rule: oklch(80% 0.025 175);
+
+  --color-accent: oklch(45% 0.105 175);
+  --color-accent-ink: oklch(98% 0.008 175);
+  --color-focus: oklch(39% 0.11 175);
+
+  --color-clay-blush: oklch(91% 0.05 25);
+  --color-clay-lilac: oklch(91% 0.045 305);
+  --color-clay-mint: oklch(93% 0.04 165);
+  --color-clay-ground: oklch(96% 0.012 175);
+  --color-clay-shade: oklch(28% 0.045 190 / 0.18);
+  --color-clay-light: oklch(99% 0.008 175 / 0.92);
+
+  --font-display: "Chubbo", ui-rounded, system-ui, sans-serif;
+  --font-body: "Afacad", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "Gambetta", ui-serif, serif;
+
+  --radius-card: 28px; --radius-input: 14px; --radius-pill: 999px;
+  --rule-hair: 1px;
+  --tracking-display: -0.035em;
+  --display-weight: 700;
+
+  --shadow-clay: 8px 10px 20px -10px var(--color-clay-shade), inset 2px 2px 2px var(--color-clay-light), inset -2px -2px 3px var(--color-clay-shade);
+  --shadow-clay-small: 5px 6px 14px -7px var(--color-clay-shade), inset 1px 1px 2px var(--color-clay-light), inset -1px -1px 2px var(--color-clay-shade);
+  --shadow-groove: inset 3px 3px 6px var(--color-clay-shade), inset -2px -2px 4px var(--color-clay-light);
+}

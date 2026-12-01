@@ -1,116 +1,42 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#EEF2F6" />
-    <title>SafetyFlow: check before you act</title>
-    <link rel="stylesheet" href="fonts/fonts.css" />
-    <link rel="stylesheet" href="ui.css" />
-    <link rel="stylesheet" href="transfer-pages.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="SafetyFlow is a voice friendly concept for understanding suspicious banking messages with transaction context." />
+    <title>SafetyFlow | Understand the moment before you tap</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://api.fontshare.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Afacad:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://api.fontshare.com/v2/css?f[]=chubbo@700&f[]=gambetta@600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="landing.css" />
   </head>
   <body>
-    <div class="shell">
-      <aside class="rail">
-        <a class="wordmark" href="#accounts" data-page="accounts" aria-label="SafetyFlow home">
-          <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="1" y="1" width="24" height="24" rx="5" fill="#16233F"/><path d="M7 15.5c1.6 2 3.6 3 6 3 2.9 0 4.6-1.4 4.6-3.4 0-4.4-10.2-2.3-10.2-7 0-1.8 1.7-3.3 4.4-3.3 1.9 0 3.5.7 4.7 2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
-          SafetyFlow
-        </a>
-        <div class="account"><strong data-bind="holder">Sample account</strong><span data-bind="accountLine">Loading…</span></div>
-        <nav class="nav" aria-label="Main navigation">
-          <a class="active" href="#accounts" data-page="accounts">Overview</a>
-          <a href="#statement" data-page="statement">Statement</a>
-          <a href="#scam" data-page="scam">Scam check <span class="count" aria-label="2 items to review">2</span></a>
-          <a href="#transfer" data-page="transfer">Pay someone</a>
-          <a href="#trusted" data-page="trusted">Trusted contact</a>
-          <span class="nav-gap" aria-hidden="true"></span>
-          <a href="#guide" data-page="guide">Safety guide</a>
-          <a href="#settings" data-page="settings">Privacy</a>
-        </nav>
-        <p class="rail-foot"><strong>Need real help?</strong>Call your bank on the number printed on your card. This is a fictional demo with no bank connection.</p>
-      </aside>
-
-      <main class="main" id="overview">
-        <header class="top">
-          <div class="crumb">SafetyFlow / <b id="crumb-page">Overview</b></div>
-          <div class="top-actions"><span class="demo-tag">Demo with fictional data</span><button class="link-button" type="button" data-page="guide">Safety guide</button></div>
-        </header>
-
-        <div id="load-error" class="load-error" hidden role="alert"></div>
-
-        <section class="greeting">
-          <h1>Hello <span data-bind="firstName">there</span>.</h1>
-          <p class="lede">You have <strong data-bind="closing">…</strong> in <span data-bind="accountShort">your account</span>. If a message or payment looks wrong, pick it below and ask about it before you do anything.</p>
-        </section>
-
-        <section class="board" id="board" aria-label="Your statement and messages">
-          <div class="ledger">
-            <div class="panel-head"><h2>Your statement</h2><button class="link-button" type="button" data-page="statement">Open full statement</button></div>
-            <div class="ledger-sheet">
-              <div class="ledger-cols" aria-hidden="true"><span>Date</span><span>Paid to or received from</span><span>Amount</span></div>
-              <div class="transaction-list" id="transaction-list" role="list" aria-label="Transactions, newest first"></div>
-              <div class="ledger-foot"><span data-bind="dataNote">Loading statement…</span><span class="ok" data-bind="chainNote"></span></div>
-            </div>
-          </div>
-
-          <div class="messages">
-            <div class="panel-head"><h2>Your messages</h2><p>1 new</p></div>
-          <div class="phone" id="messages">
-            <div class="phone-bar"><span class="sender-mark" aria-hidden="true">M</span><div><strong data-bind="smsSender">Sender</strong><small>Text message</small></div></div>
-            <p class="sms-card" id="sample-sms" data-bind-sms>…</p>
-            <p class="sms-meta"><span data-bind="smsTime"></span>. Simulated message; the link can’t be opened.</p>
-            <button class="primary" id="review-sms" type="button">Ask about this message</button>
-          </div>
-          </div>
-
-          <svg class="thread" id="thread" aria-hidden="true"></svg>
-        </section>
-
-        <section class="ask" id="safety" aria-labelledby="ask-title">
-          <h2 id="ask-title">Ask in your own words</h2>
-          <p class="ask-intro">Click the box and speak with Wispr Flow, or press the microphone. Check the words, then ask.</p>
-          <div class="selection" id="selection" aria-live="polite"></div>
-          <form class="ask-form" id="ask-form">
-            <button id="voice-input" class="voice-input" type="button" aria-label="Speak your question" title="Speak your question"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"></rect><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3m-4 0h8"></path></svg></button>
-            <label class="sr-only" for="question">Your question</label>
-            <input id="question" autocomplete="off" placeholder="For example: is this message real?" />
-            <button class="primary" type="submit">Ask SafetyFlow</button>
-          </form>
-          <p class="voice-status" id="voice-status" aria-live="polite"></p>
-          <div class="suggestions"><span>Or try:</span>
-            <button type="button" data-prompt="Is this message real? I don’t recognize this transaction.">Is this message real?</button>
-            <button type="button" data-prompt="I don’t recognize the 9800 rupee UPI payment. What should I do?">I don’t recognise ₹9,800</button>
-            <button type="button" data-prompt="Is the 28500 rent payment normal?">Is my rent payment normal?</button>
-            <button type="button" data-prompt="I clicked the KYC link and entered my OTP. What do I do now?">I already clicked the link</button>
-          </div>
-          <div id="result" class="result" hidden aria-live="polite"></div>
-        </section>
-
-        <section class="extras" aria-label="More">
-          <div>
-            <h2>Where money went in <span data-bind="monthName">the month</span></h2>
-            <p class="sub" data-bind="monthSub"></p>
-            <ul class="meters" id="meters"></ul>
-          </div>
-          <div>
-            <h2>Other things here</h2>
-            <p class="sub">Demo pages. Nothing connects to a bank.</p>
-            <ul class="shortcut-list">
-              <li><button type="button" data-page="transfer">Pay someone <span>Check a payee first</span></button></li>
-              <li><button type="button" data-action="Bill payments aren’t connected in this demo.">Pay a bill <span>Not connected</span></button></li>
-              <li><button type="button" data-page="trusted">Trusted contact <span>Ask for a second opinion</span></button></li>
-              <li><button type="button" data-page="statement">Full statement <span>All 21 entries and the source</span></button></li>
-              <li><button type="button" data-page="guide">Where to report <span>1930, cybercrime.gov.in</span></button></li>
-            </ul>
-            <p class="action-feedback" id="action-feedback" aria-live="polite"></p>
-          </div>
-        </section>
-
-        <section id="route-view" class="route-view" hidden aria-live="polite"></section>
-        <footer class="footer"><span>SafetyFlow is a fictional demo. It never asks for your PIN, password or OTP.</span><span>Statement data: public synthetic sample (MIT)</span></footer>
-      </main>
-    </div>
-    <script src="safety-check.js"></script>
-    <script src="app.js"></script>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-head"><div class="container head-inner">
+      <a class="wordmark" href="#top">safetyflow</a>
+      <nav class="primary-nav" aria-label="Primary"><a href="#story">The idea</a><a href="#how">How it works</a><a href="#principles">Principles</a><a href="#project">Project</a></nav>
+      <a class="head-cta" href="demo.html">Explore the demo</a>
+    </div></header>
+    <main id="main">
+      <section class="hero" id="top" aria-labelledby="hero-title"><div class="container hero-grid">
+        <div class="hero-copy"><p class="eyebrow">A project, explained</p><h1 id="hero-title">A clearer moment before a risky money decision.</h1><p class="lead">SafetyFlow is a voice friendly concept that helps people pause, understand a suspicious message, and review it alongside a transaction before deciding what to do.</p><div class="hero-actions"><a class="btn--primary" href="#how">See how it works</a><a class="secondary-link" href="demo.html">Explore the separate demo ↗</a></div></div>
+        <div class="hero-evidence" aria-label="Example message and transaction"><div class="clay-tone blush"><span class="tile-label">A message that creates pressure</span><p class="quote">“Your account will be blocked today. Complete KYC now.”</p><p>Sender label: IND-BANK · Sample SMS</p></div><div class="clay-tone mint"><span class="tile-label">A transaction worth checking</span><p class="figure num">₹ 9,800</p><p>UPI debit to rk-payments@upi · Sample statement</p></div></div>
+      </div></section>
+      <section class="section story" id="story" aria-labelledby="story-title"><div class="container story-grid"><div class="section-head"><p class="eyebrow">The problem</p><h2 id="story-title">A frightening message can make an ordinary payment feel urgent.</h2></div><div class="story-card clay-tone lilac"><p>Someone may receive a threatening SMS and also notice a debit they do not recognize. In that moment, it can be hard to tell what is connected, what is suspicious, and what a safe next step looks like.</p><p>SafetyFlow brings those clues into one calm, understandable review. It is a concept prototype, not a bank service.</p></div></div></section>
+      <section class="section uses" id="how" aria-labelledby="how-title"><div class="container uses-grid"><div class="section-head sticky-head"><p class="eyebrow">The flow</p><h2 id="how-title">From a worried question to a safer next step.</h2></div><ol class="use-list">
+        <li><span class="use-num num">01</span><div><h3>Ask naturally</h3><p>Speak or type a question. Wispr Flow can turn speech into text for the prototype.</p></div></li>
+        <li><span class="use-num num">02</span><div><h3>Bring the clues together</h3><p>Review a suspicious sample SMS alongside a related sample bank transaction.</p></div></li>
+        <li><span class="use-num num">03</span><div><h3>Understand the warning signs</h3><p>See a plain language explanation of urgency, suspicious links, and unverified sender names.</p></div></li>
+        <li><span class="use-num num">04</span><div><h3>Choose a careful next step</h3><p>Get a cautious suggestion, such as contacting the bank through its official channel.</p></div></li>
+      </ol></div></section>
+      <section class="section" id="principles" aria-labelledby="principles-title"><div class="container fit-grid"><div class="section-head"><p class="eyebrow">Design principles</p><h2 id="principles-title">Helpful guidance, with clear boundaries.</h2></div><div class="fit-list">
+        <div class="fit-row"><h3>Voice friendly</h3><p>Ask naturally and review the transcribed words.</p></div><div class="fit-row"><h3>Evidence together</h3><p>Keep message clues and transaction context in view.</p></div><div class="fit-row"><h3>Plain language</h3><p>Explain why something looks suspicious and suggest careful next steps.</p></div><div class="fit-row"><h3>People stay in control</h3><p>SafetyFlow does not decide or act on anyone’s behalf.</p></div>
+      </div></div></section>
+      <section class="limits" id="limits" aria-labelledby="limits-title"><div class="container limits-grid"><div class="section-head"><p class="eyebrow">Trust by design</p><h2 id="limits-title">A prototype with firm safety boundaries.</h2><p>The example is fictional so the idea can be explored safely.</p></div><ul class="limits-list"><li>No real bank account or SMS inbox</li><li>No PIN, password, or OTP collection</li><li>No opening links or sending messages</li><li>No blocking, freezing, or moving money</li></ul></div></section>
+      <section class="section setup" id="project" aria-labelledby="project-title"><div class="container setup-grid"><div class="section-head"><p class="eyebrow">Explore the project</p><h2 id="project-title">Understand the idea, then try the separate walkthrough.</h2><p>This site explains the concept. The interactive demo is a separate fictional banking interface using sample data, with no connection to a real bank or SMS inbox.</p><a class="text-link" href="demo.html">Open the fictional demo →</a></div><div class="setup-objects"><div class="clay-code"><code>One question · evidence together · safer choice</code><span>Follow the concept from voice input to an understandable safety explanation.</span></div><div class="setup-shot"><img src="assets/demo-home.png" width="1280" height="800" alt="Preview of the separate SafetyFlow sample banking walkthrough" /></div></div></div></section>
+    </main>
+    <footer class="site-foot"><div class="container foot-inner"><a class="wordmark" href="#top">safetyflow</a><p>Fictional scenario · No bank connection</p><a href="https://github.com/boss477/safetyflowww" target="_blank" rel="noopener noreferrer">View the repository</a></div></footer>
   </body>
 </html>
