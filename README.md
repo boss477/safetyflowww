@@ -31,11 +31,11 @@ Answers are shown as text.
 
 ## Run locally
 
-No build step, dependencies or API keys. The app loads its data with `fetch`, so serve it over HTTP. Opening `index.html` directly from disk won't work.
+No build step, dependencies or API keys. The app loads its data with `fetch`, so serve it over HTTP. Opening `demo.html` directly from disk won't work.
 
 ```bash
 python -m http.server 8080
-# open http://localhost:8080
+# open http://localhost:8080/demo.html
 ```
 
 ## Tests
@@ -52,7 +52,8 @@ The tests cover: the source files are unchanged (checksums), the CSV and JSON ag
 
 | Path | Purpose |
 |---|---|
-| `index.html` | Layout: statement, SMS, question box, shortcuts |
+| `index.html` | Project overview with a link to the interactive demo |
+| `demo.html` | Interactive walkthrough: statement, SMS, question box, shortcuts |
 | `safety-check.js` | Pure logic: parses the statement, checks the balance chain, finds warning signs per transaction, builds the answer |
 | `app.js` | Loads data, renders the dashboard and pages, handles selection, voice and highlighting |
 | `data/source/` | Unmodified public sample statement (JSON, CSV, PDF) + MIT license + provenance |

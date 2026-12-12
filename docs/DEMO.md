@@ -2,7 +2,7 @@
 
 ## Before recording
 
-- Run `python -m http.server 8080` and open http://localhost:8080 in Chrome at 1440×900 or larger.
+- Run `python -m http.server 8080` and open [http://localhost:8080/demo.html](http://localhost:8080/demo.html) in Chrome at 1440×900 or larger.
 - Have Wispr Flow running. As a backup, the mic button and the prompt chips do the same thing.
 - Start on **My accounts** with nothing selected. To reset, reload the page.
 
